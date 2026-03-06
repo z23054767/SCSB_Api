@@ -1,0 +1,32 @@
+<Project>
+  <PropertyGroup>
+    <StageNumber>0</StageNumber>
+    <MajorVersion>0</MajorVersion>
+    <MinorVersion>1</MinorVersion>
+    <VersionSuffix>dev</VersionSuffix>
+    <HotfixVersion>0</HotfixVersion>
+
+    <BaseVersion>$(StageNumber).$(MajorVersion).$(MinorVersion)</BaseVersion>
+
+    <PackageVersion Condition="'$(VersionSuffix)' == ''">$(BaseVersion)</PackageVersion>
+    <PackageVersion Condition="'$(VersionSuffix)' != ''">$(BaseVersion)-$(VersionSuffix).$(HotfixVersion)</PackageVersion>
+
+    <Version>$(PackageVersion)</Version>
+
+    <AssemblyVersion>$(StageNumber).$(MajorVersion).$(MinorVersion).$(HotfixVersion)</AssemblyVersion>
+    <FileVersion>$(StageNumber).$(MajorVersion).$(MinorVersion).$(HotfixVersion)</FileVersion>
+    <InformationalVersion>$(AssemblyVersion)-$(VersionSuffix)</InformationalVersion>
+
+    <Authors>TPDRG TECHNOLOGY INC</Authors>
+    <Company>TPDRG TECHNOLOGY INC</Company>
+    <Product>SCSB_Api</Product>
+
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <PackageOutputPath>$(MSBuildThisFileDirectory)nupkgs</PackageOutputPath>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+</Project>
